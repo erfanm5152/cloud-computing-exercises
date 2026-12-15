@@ -1,0 +1,8 @@
+Django
+djangorestframework
+psycopg2
+Pillow
+django-cryptography
+boto3
+django-storages
+pika

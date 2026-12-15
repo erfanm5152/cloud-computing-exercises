@@ -1,0 +1,15 @@
+<!DOCTYPE html>
+<html>
+{% load static %}
+<head>
+    <title>check</title>
+    <link rel="stylesheet" type="text/css" href="{% static 'css/styles-register-check.css' %}">
+</head>
+<body>
+    <form method="post" enctype="multipart/form-data">
+        {% csrf_token %}
+        {{ form.as_p }}
+        <button type="submit">Submit</button>
+    </form>
+</body>
+</html>
