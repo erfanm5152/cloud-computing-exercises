@@ -138,4 +138,4 @@ AWS_S3_ENDPOINT_URL = 'https://s3.ir-tbz-sh1.arvanstorage.ir'
 AWS_DEFAULT_ACL = 'public-read'
 
 
-RABBITMQ_URL = 'amqp://localhost:5672/'
+RABBITMQ_URL = os.environ.get("RABBITMQ_URL", "amqp://localhost:5672/")

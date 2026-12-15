@@ -4,7 +4,6 @@ metadata:
   name: server-config
 data:
   PORT: "65432"
-  API_KEY: "REDACTED_COURSEWORK_SECRET"
   EXPIRATION: "5"
   REDIS_DOMAIN: "redis-service"
 

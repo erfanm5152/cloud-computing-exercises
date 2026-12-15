@@ -23,7 +23,7 @@ class MyRequestHandler(BaseHTTPRequestHandler):
             querystring = {"city": city_name}
 
             headers = {
-                "X-RapidAPI-Key": os.environ.get("API_KEY", "REDACTED_COURSEWORK_SECRET"),
+                "X-RapidAPI-Key": os.environ["API_KEY"],
                 "X-RapidAPI-Host": "weather-by-api-ninjas.p.rapidapi.com"
             }
 

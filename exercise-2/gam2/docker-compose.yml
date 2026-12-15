@@ -7,7 +7,7 @@ services:
     depends_on:
       - redis
     environment:
-      - API_KEY=REDACTED_COURSEWORK_SECRET
+      - API_KEY=${WEATHER_API_KEY:?Set WEATHER_API_KEY}
       - EXPIRATION=5
       - PORT=8080
       - HOST_PORT=5000

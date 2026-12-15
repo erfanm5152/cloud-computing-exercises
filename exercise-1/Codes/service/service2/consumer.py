@@ -1,3 +1,5 @@
+import os
+
 import pika
 import requests
 from django.conf import settings
@@ -5,8 +7,8 @@ from django.db import connection
 
 
 def face_detection(image_url):
-    api_key = 'REDACTED_COURSEWORK_SECRET'
-    api_secret = 'REDACTED_COURSEWORK_SECRET'
+    api_key = os.environ["IMAGGA_API_KEY"]
+    api_secret = os.environ["IMAGGA_API_SECRET"]
 
     response = requests.get(
         'https://api.imagga.com/v2/faces/detections?image_url=%s&return_face_id=1' % (image_url.split('?')[0]),
@@ -19,8 +21,8 @@ def face_detection(image_url):
 
 
 def face_similarity(face1_id, face2_id):
-    api_key = 'REDACTED_COURSEWORK_SECRET'
-    api_secret = 'REDACTED_COURSEWORK_SECRET'
+    api_key = os.environ["IMAGGA_API_KEY"]
+    api_secret = os.environ["IMAGGA_API_SECRET"]
 
     response = requests.get(
         'https://api.imagga.com/v2/faces/similarity?face_id=%s&second_face_id=%s' % (face1_id, face2_id),
@@ -30,9 +32,10 @@ def face_similarity(face1_id, face2_id):
 
 
 def send_email_message(message, email):
-    requests.post("https://api.mailgun.net/v3/example.invalid/messages",
-                  auth=("api", "REDACTED_COURSEWORK_SECRET"),
-                  data={"from": "notifications@example.invalid",
+    requests.post(
+        "https://api.mailgun.net/v3/" + os.environ["MAILGUN_DOMAIN"] + "/messages",
+                  auth=("api", os.environ["MAILGUN_API_KEY"]),
+                  data={"from": os.environ["MAILGUN_FROM"],
                         "to": [f'{email}'],
                         "subject": "Authentication",
                         "text": f'{message}'})

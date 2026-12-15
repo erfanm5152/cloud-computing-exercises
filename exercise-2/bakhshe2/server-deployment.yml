@@ -27,9 +27,9 @@ spec:
                 name: server-config
           - name: API_KEY
             valueFrom:
-              configMapKeyRef:
+              secretKeyRef:
                 key: API_KEY
-                name: server-config
+                name: weather-api
           - name: EXPIRATION
             valueFrom:
               configMapKeyRef:
