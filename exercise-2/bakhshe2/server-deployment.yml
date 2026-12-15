@@ -1,0 +1,44 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: server-deployment
+  labels:
+    app: server
+spec:
+  replicas: 3
+  selector:
+    matchLabels:
+      app: server
+  template:
+    metadata:
+      labels:
+        app: server
+    spec:
+      containers:
+      - name: server
+        image: erfanm5152/game2-code:1.2
+        ports:
+        - containerPort: 65432
+        env:
+          - name: PORT
+            valueFrom:
+              configMapKeyRef:
+                key: PORT
+                name: server-config
+          - name: API_KEY
+            valueFrom:
+              configMapKeyRef:
+                key: API_KEY
+                name: server-config
+          - name: EXPIRATION
+            valueFrom:
+              configMapKeyRef:
+                key: EXPIRATION
+                name: server-config
+          - name: REDIS_DOMAIN
+            valueFrom:
+              configMapKeyRef:
+                key: REDIS_DOMAIN
+                name: server-config
+
+
