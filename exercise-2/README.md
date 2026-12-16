@@ -11,7 +11,26 @@ docker compose up --build
 curl 'http://localhost:5000/?city=Tehran'
 ```
 
-The response fields are `pod`, `name`, `min` and `max`. The values depend on the live provider and the response stored in Redis. The supplied Compose configuration sets the TTL to five minutes. [Compose file](gam2/docker-compose.yml)
+The response fields are `pod`, `name`, `min` and `max`. Try the same spelling of a city twice. The first request after an empty or expired cache entry calls the provider and saves the returned record. With the default Compose configuration, the second request within five minutes returns that saved JSON, including the hostname of the application instance that populated the entry. The `count` key increments for both requests. [HTTP handler](gam2/main.py) · [Compose file](gam2/docker-compose.yml)
+
+```mermaid
+sequenceDiagram
+    participant Client
+    participant App as HTTP service
+    participant Cache as Redis
+    participant Weather as Weather API
+    Client->>App: First GET for a city
+    App->>Cache: Look up city
+    Cache-->>App: Cache miss
+    App->>Weather: Request observations
+    Weather-->>App: Return temperatures
+    App->>Cache: Store record for five minutes
+    App-->>Client: Return record
+    Client->>App: Repeat GET before expiration
+    App->>Cache: Look up same city
+    Cache-->>App: Cached record
+    App-->>Client: Return cached record
+```
 
 ## Kubernetes variant
 

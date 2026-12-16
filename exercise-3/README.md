@@ -12,7 +12,9 @@ python dijkstra.py
 
 ![Shortest paths for the included weighted five-node graph](../docs/dijkstra-sample.png)
 
-Use a PySpark runtime for the notebook and [PageRank driver](page%20rank.py). Inspect the notebook's stages to see how adjacency and contributions are represented before each rank update.
+After visiting A, the heap holds tentative distances 10 for B and 5 for C. Visiting C improves B to `5 + 3 = 8` and sets E to `5 + 2 = 7`. Visiting B eventually improves D from 13 to `8 + 1 = 9`. A stale heap entry can remain after an improvement. The implementation skips it when its stored distance is larger than the current best value.
+
+Use a PySpark runtime for the notebook's distributed exercises. The standalone [PageRank driver](page%20rank.py) illustrates the same contribution idea using Python dictionaries. Each page divides its current rank across outgoing neighbors. The reducer scales the incoming contributions by `1 - alpha` and adds `alpha / number_of_pages`. The driver repeats until all updated ranks change by at most its configured tolerance.
 
 ## Dataset sources
 
